@@ -1,23 +1,35 @@
-### Hola wanderer 👋
+# SignalDesk
 
-I am a computer science engineer.
-Skilled in `JavaScript`, `ReactJS` and `CSS3`.
+[Live demo](https://signaldesk-riya.vercel.app)
 
-- 🔭 I’m currently learning in more-depth about react-redux!
-- 🌱 Open to collaborate.
-- 💬 Ask me about anything [here](https://github.com/singh-riya/singh-riya/issues)
+An explainable support routing sandbox built with React, FastAPI and a four-class multinomial Naive Bayes classifier.
 
-## You can reach me  ⚡
-[<img src='https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/linkedin.svg' alt='linkedin' height='20'>](https://www.linkedin.com/in/singh-riya/) 
-[<img src='https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/twitter.svg' alt='twitter' height='20'>](https://twitter.com/tweetToRiya) 
+![SignalDesk desktop view](1210.png)
 
+## Demo walkthrough
 
+Start with the outage example. Even a high model score requires review when urgency keywords match. Try Ambiguous, analyse, select Identity manually and confirm. Export the decisions as JSON to compare model predictions with human overrides.
 
-## My GitHub Stats &#x1f4c8;
+At startup the API counts terms in 24 fictional training tickets, six per team. For inference it sums log probabilities for unique known words with add-one smoothing and equal class priors. Normalized scores are uncalibrated. Ties stay unassigned. A top score below 60%, fewer than two matched words or a matched urgency rule triggers a review flag. Every assignment requires confirmation. No external ticketing system is connected. Refresh clears the session log.
 
-<a href="https://github.com/singh-riya/singh-riya">
-  <img align="center" src="https://github-readme-stats.vercel.app/api/top-langs/?username=singh-riya&&title_color=ffffff&text_color=c9cacc&icon_color=2bbc8a&bg_color=1d1f21" />
-</a>
-<a href="https://github.com/singh-riya/singh-riya">
-  <img align="center" src="https://github-readme-stats.vercel.app/api?username=singh-riya&show_icons=true&line_height=27&count_private=true&title_color=ffffff&text_color=c9cacc&icon_color=2bbc8a&bg_color=1d1f21" alt="Riya's GitHub Stats" />
-</a>
+Synthetic examples exercise the workflow. Production use would need a larger labeled dataset, held-out evaluation, per-team recall checks, authenticated storage and monitoring. Use fictional inputs only.
+
+## Run locally
+
+Use Python 3.12 and Node 22 or 24. From the project root on macOS or Linux run
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+npm ci
+npm run build
+python -m unittest -v
+python -m uvicorn local:app --port 8000
+```
+
+Open http://127.0.0.1:8000 or inspect POST /api/analyze at /docs. The bundled frontend is included so you can skip npm commands unless editing app.jsx. [Mobile screenshot](390.png)
+
+## Vercel
+
+Import this directory as its own repository with the Other framework preset. Run npm run build before committing changes to public/app.js and api/analyze.py exposes the FastAPI function. Leave local model options unset. Verify the initial response, an edited input and mobile layout on the deployed URL before sharing. No API keys required.
